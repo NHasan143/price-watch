@@ -62,6 +62,9 @@ function toProblem(error: unknown): Problem {
       }
     case 'TEMPORARY':
       return { icon: 'clock', title, detail: error.message, next: 'Nothing was saved. Try again in a minute.' }
+    case 'RATE_LIMITED':
+      // the server's message already says how many minutes to wait
+      return { icon: 'clock', title, detail: error.message, next: 'Nothing was saved.' }
     default:
       return { icon: 'alert', title, detail: error.message }
   }
