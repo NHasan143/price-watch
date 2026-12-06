@@ -2,13 +2,16 @@ import type { CreateProductInput, FailureReason, Product } from '@web/api/types'
 import { API_URL } from './config'
 import { guestId } from './guest'
 
+/** Why a request failed: a page-reading failure, or a guest limit (product count, adds per hour). */
+export type ProblemReason = FailureReason | 'SIGN_UP_REQUIRED' | 'RATE_LIMITED'
+
 /** The same problem details the web app reads (frontend/src/api/client.ts). */
 export class ApiError extends Error {
   status: number
   title?: string
-  reason?: FailureReason | 'SIGN_UP_REQUIRED'
+  reason?: ProblemReason
 
-  constructor(message: string, status: number, title?: string, reason?: FailureReason | 'SIGN_UP_REQUIRED') {
+  constructor(message: string, status: number, title?: string, reason?: ProblemReason) {
     super(message)
     this.name = 'ApiError'
     this.status = status
@@ -45,7 +48,7 @@ async function request<T>(path: string, token: TokenSource, init?: RequestInit):
   if (!response.ok) {
     let message = `${response.status} ${response.statusText}`.trim()
     let title: string | undefined
-    let reason: FailureReason | 'SIGN_UP_REQUIRED' | undefined
+    let reason: ProblemReason | undefined
     try {
       const problem = (await response.json()) as { detail?: string; title?: string; reason?: typeof reason }
       message = problem.detail ?? problem.title ?? message

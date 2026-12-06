@@ -1,7 +1,7 @@
 {
   "name": "pricewatch-extension",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Chrome extension: add the product page you are looking at to your PriceWatch shelf",
   "scripts": {
